@@ -2,7 +2,7 @@
 // To publish the token contract address, replace CA below. Anything that is not 0x + 40 hex reads as "not launched yet".
 
 /** Contract address of $KASSTRA on Robinhood Chain. */
-const CA: string = "TBA";
+const CA: string = "0x57284C84dcD768968Ecf8d013c10F2631F1BFb9B";
 /** True once the domain serves this site. While false, pages carry noindex. */
 export const DOMAIN_LIVE = true;
 /** X account without the @. Empty hides every X link. */

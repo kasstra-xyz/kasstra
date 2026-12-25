@@ -136,7 +136,13 @@ The site offers to add it when you connect.
 
 ## Token
 
-$KASSTRA is the KASSTRA token on Robinhood Chain. It is not launched yet and has no contract address. It has no promised value. More agent slots, lower service fees and fuller monitoring are a Concept: none of them exists. Freeze, revoke and withdraw work for everyone without it.
+$KASSTRA is the KASSTRA token on Robinhood Chain, launched on 25 December 2026 at [`0x57284C84dcD768968Ecf8d013c10F2631F1BFb9B`](https://robinhoodchain.blockscout.com/address/0x57284C84dcD768968Ecf8d013c10F2631F1BFb9B). That is the only address. It has no promised value. More agent slots, lower service fees and fuller monitoring are a Concept: none of them exists. Freeze, revoke and withdraw work for everyone without it.
+
+- `KasstraToken` is a plain ERC-20 with a fixed supply of 1,000,000,000 and no owner.
+- `KasstraToll` ([`0x501642caee55C2BbCF6dDd98f7D200f2eEC680cC`](https://robinhoodchain.blockscout.com/address/0x501642caee55C2BbCF6dDd98f7D200f2eEC680cC)) is the hook of its Uniswap v4 pool. It keeps 3% of the ETH side of every buy and sell. Anyone can call `sweep()`, which pays only `0x170D60d4E695FF3BEB91a448B5aac06A5ADC375D`. It has no owner and no settings.
+- `KasstraLaunch` did everything in one [transaction](https://robinhoodchain.blockscout.com/tx/0x68bbfed95b041da37c5db4e7a54bdaf0da75f08dafece1d55a32d7386341ff79): it put the whole supply into the pool, gave the liquidity position to the burn address `0x000000000000000000000000000000000000dEaD`, and bought 15,915,182 KASSTRA (1.59%) for 0.05 ETH for the launch wallet.
+
+Tests: `forge test --match-contract 'KasstraLaunchFork|KasstraTokenTest' --fork-url <Robinhood Chain RPC>` in `contracts/`.
 
 ## Deploy your own
 

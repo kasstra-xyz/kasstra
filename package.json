@@ -15,6 +15,7 @@
     "test": "NODE_OPTIONS=--conditions=react-server tsx --test src/lib/*.test.ts src/lib/feeds/*.test.ts src/lib/server/*.test.ts",
     "withdraw": "tsx scripts/withdraw.mts",
     "contracts:artifacts": "node scripts/contracts-artifacts.mjs",
+    "launch:artifacts": "node scripts/launch-artifacts.mjs",
     "verify-deployment": "node scripts/verify-deployment.mjs"
   },
   "dependencies": {

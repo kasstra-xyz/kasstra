@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BRAND, CHAIN, TOKEN, chartUrl, explorerToken } from "@/config/brand";
+import { BRAND, CHAIN, TOKEN, chartUrl, explorerAddress, explorerToken, explorerTx } from "@/config/brand";
+import { BURN, FIRST_BUY_ETH, LAUNCHED, OPENING_ETH, RECEIVER, TOLL_PERCENT, isLaunched } from "@/config/launch";
 import { PAGES } from "@/config/nav";
 import { AppShell, PageHead } from "@/components/site/AppShell";
 import { CaStrip } from "@/components/site/CaStrip";
@@ -12,12 +13,30 @@ const FEATURES = [
   ["Fuller monitoring", "Longer history views and more detailed reports."],
 ];
 
+const LAUNCH_ROWS: [string, string, string?][] = [
+  ["Fee on every buy and sell", `${TOLL_PERCENT}%, in ETH`],
+  ["Fee contract, has no owner", LAUNCHED.toll, explorerAddress(LAUNCHED.toll)],
+  ["The fee can go only to", RECEIVER, explorerAddress(RECEIVER)],
+  ["Liquidity position, burned at", BURN, explorerAddress(BURN)],
+  ["Supply", "1,000,000,000, fixed"],
+  ["Opening value of the supply", `${OPENING_ETH} ETH`],
+  ["Bought by the launch wallet", `${LAUNCHED.firstBuyPercent} of the supply for ${FIRST_BUY_ETH} ETH`],
+  ["Launch transaction", LAUNCHED.tx, explorerTx(LAUNCHED.tx)],
+];
+
 export default function Page() {
   return (
     <AppShell>
       <PageHead eyebrow={BRAND.symbol} title={PAGES.token} text={TOKEN.isLive ? `${BRAND.symbol} is the KASSTRA token on ${CHAIN.name}. The address below is the only one.` : `${BRAND.symbol} is not launched yet. Any token that uses this name today is not ours.`} link={{ href: "/roadmap", label: PAGES.roadmap }} />
       <CaStrip />
       {TOKEN.isLive ? <p className="says" style={{ marginTop: 16 }}><a href={explorerToken(BRAND.ca)} target="_blank" rel="noreferrer">See it on the explorer</a>, <a href={chartUrl(BRAND.ca)} target="_blank" rel="noreferrer">see the chart</a></p> : null}
+      {isLaunched() ? (
+        <section className="block">
+          <p className="eyebrow">Uniswap v4 pool</p>
+          <h2>What was fixed at the launch.</h2>
+          <div className="doc-rows">{LAUNCH_ROWS.map(([k, v, href]) => <div key={k}><span>{k}</span><span className="r mono-cut">{href ? <a href={href} target="_blank" rel="noreferrer">{v}</a> : v}</span></div>)}</div>
+        </section>
+      ) : null}
       <section className="block">
         <p className="eyebrow">Token features / Concept</p>
         <h2>Ideas. None of them is built.</h2>
