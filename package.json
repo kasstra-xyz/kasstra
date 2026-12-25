@@ -1,0 +1,42 @@
+{
+  "name": "kasstra",
+  "license": "MIT",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "next build",
+    "start": "next start -p 7560",
+    "lint": "eslint src scripts",
+    "typecheck": "tsc --noEmit",
+    "test": "NODE_OPTIONS=--conditions=react-server tsx --test src/lib/*.test.ts src/lib/feeds/*.test.ts src/lib/server/*.test.ts",
+    "withdraw": "tsx scripts/withdraw.mts",
+    "contracts:artifacts": "node scripts/contracts-artifacts.mjs",
+    "verify-deployment": "node scripts/verify-deployment.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.7.1",
+    "next": "16.5.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "server-only": "^0.0.1",
+    "viem": "2.58.15"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "0.28.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3",
+    "sharp": "0.35.6",
+    "tsx": "^4.20.0",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "sharp": "$sharp"
+  }
+}
