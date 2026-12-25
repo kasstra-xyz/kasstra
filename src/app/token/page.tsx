@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: PAGES.token, description: `${BRAND.sy
 
 const FEATURES = [
   ["More agent slots", "Holders could keep more allowances open at once."],
-  ["Lower service fees", "If a paid service is ever added, holders could pay less for it. Nothing costs a fee today."],
+  ["Lower service fees", "If a paid service is ever added, holders could pay less for it. Using a treasury costs no service fee today."],
   ["Fuller monitoring", "Longer history views and more detailed reports."],
 ];
 
